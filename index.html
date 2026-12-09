@@ -1,0 +1,1009 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Math Flower Garden</title>
+<meta name="claude:search" content="Aplikasi belajar interaktif bertema taman bunga tentang kaidah pencacahan untuk Matematika Wajib kelas XII SMA. Berisi tujuan pembelajaran, materi aturan penjumlahan, perkalian, faktorial, permutasi dan kombinasi, contoh soal bertahap, lima soal pilihan ganda dengan skor otomatis, dan refleksi. Tampilan pastel dengan maskot lebah dan ulat, mendukung layar portrait dan landscape.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap">
+<style>
+/* Layout: header sticky + panggung halaman yang bergulir + bilah navigasi sticky, di atas langit taman pastel */
+:root{
+  --pink:#FFC8DD; --pink-soft:#FFE8F0; --pink-deep:#B8326A;
+  --yellow:#FFD84D; --yellow-soft:#FFF4C4;
+  --mint:#B9F0D6; --mint-soft:#E2FAEF; --mint-deep:#1B7455;
+  --blue:#BFE2FF; --blue-soft:#E9F6FF; --blue-deep:#245F96;
+  --lav:#D9CCFF; --lav-soft:#F0EAFF; --lav-deep:#5B41B3;
+  --peach:#FFD5BA; --peach-soft:#FFEEE2;
+  --ink:#34305A; --ink-soft:#57537D; --bar:#FBFDFF;
+  --font-display:'Fredoka','Trebuchet MS',system-ui,sans-serif;
+  --font-body:'Nunito','Segoe UI',system-ui,sans-serif;
+  --font-math:'STIX Two Text','Cambria Math','Times New Roman',serif;
+  --radius:22px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+button{font:inherit;color:inherit}
+body{
+  margin:0;background:#DDF1FF;color:var(--ink);
+  font-family:var(--font-body);font-size:clamp(16px,.45vw + 14.6px,19px);line-height:1.55;
+  -webkit-text-size-adjust:100%;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bar)}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding-left:1.25em}
+li+li{margin-top:.25em}
+b,strong{font-weight:800}
+
+/* ---------- Latar taman (dekorasi di belakang kartu) ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,#BFE3FF 0%,#DCF1FF 40%,#EAF9F1 80%,#D2F4E3 100%)}
+.bg .sun{position:absolute;top:calc(3vh + env(safe-area-inset-top,0px));right:5vw;width:clamp(56px,9vw,96px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#FFE066 0 52%,rgba(255,224,102,.45) 54% 100%);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.bg .cloud{position:absolute;color:#fff;opacity:.95}
+.bg .cloud svg{display:block;width:100%;height:auto}
+.bg .c1{top:9vh;left:6vw;width:clamp(90px,14vw,170px);animation:drift 24s ease-in-out infinite alternate}
+.bg .c2{top:20vh;left:52vw;width:clamp(70px,10vw,130px);animation:drift 30s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-16px)}to{transform:translateX(22px)}}
+.bg .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(70px,14vh,150px)}
+.bg .gf{position:absolute;bottom:0;left:var(--l);width:clamp(26px,3.2vw,40px);aspect-ratio:80/110;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.bg .gf svg{display:block;width:100%;height:100%}
+.bfly{position:absolute;left:0;top:0;width:36px;height:29px;will-change:transform}
+.bfly svg{display:block;width:100%;height:100%;animation:flap .45s ease-in-out infinite alternate}
+.bfly.b1{animation:fly1 34s linear infinite}
+.bfly.b2{animation:fly2 42s linear infinite;animation-delay:-14s;width:30px;height:24px}
+.bfly.b3{animation:fly3 38s linear infinite;animation-delay:-24s;width:32px;height:26px}
+@keyframes fly1{0%{transform:translate(-12vw,62vh)}20%{transform:translate(18vw,38vh)}45%{transform:translate(44vw,56vh)}70%{transform:translate(72vw,30vh)}100%{transform:translate(112vw,48vh)}}
+@keyframes fly2{0%{transform:translate(110vw,22vh)}30%{transform:translate(74vw,44vh)}60%{transform:translate(40vw,28vh)}100%{transform:translate(-14vw,52vh)}}
+@keyframes fly3{0%{transform:translate(-10vw,20vh)}35%{transform:translate(30vw,68vh)}70%{transform:translate(64vw,50vh)}100%{transform:translate(112vw,70vh)}}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.45)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media (max-height:480px){.bg .hills,.bg .gf{display:none}}
+
+/* ---------- Kerangka ---------- */
+.app{position:relative;z-index:1;display:flex;flex-direction:column;
+  min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bar);border-bottom:2px solid var(--blue)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding-block:6px}
+.brand{display:flex;align-items:center;gap:8px;order:1;font:600 1.02rem var(--font-display);letter-spacing:.01em;min-width:0}
+.brand svg{width:38px;height:32px;flex:none}
+.plabel{order:2;margin-left:auto;font-size:.86rem;font-weight:700;color:var(--ink-soft);text-align:right}
+.dots{order:3;flex:1 1 100%;display:flex;justify-content:center}
+.dot{width:36px;height:34px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;border-radius:10px}
+.dot i{display:block;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:inset 0 0 0 2px #fff,0 0 0 1.5px var(--blue);transition:all .25s}
+.dot.done i{background:var(--mint);box-shadow:inset 0 0 0 2px #fff,0 0 0 1.5px var(--mint)}
+.dot[aria-current="step"] i{width:20px;height:20px;background:var(--pink);box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--pink-deep)}
+.pbar{height:4px;background:var(--blue-soft)}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--mint));transition:width .45s ease}
+@media (min-width:720px){
+  .dots{order:2;flex:1 1 auto}
+  .plabel{order:3;margin-left:0}
+}
+.stage{flex:1 0 auto}
+.stage>.wrap{padding-block:clamp(14px,3vh,28px) clamp(20px,4vh,36px)}
+.page{animation:pageIn .5s cubic-bezier(.2,.8,.2,1) both;display:flex;flex-direction:column;gap:clamp(12px,2.4vh,20px)}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.nav{position:sticky;bottom:0;z-index:50;background:var(--bar);border-top:2px solid var(--blue);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav .wrap{display:flex;align-items:center;gap:12px;padding-block:9px}
+.nav .spacer{flex:1}
+.nav .where{flex:1;text-align:center;font-size:.85rem;font-weight:700;color:var(--ink-soft);min-width:0}
+@media (max-width:520px){.nav .where{display:none}}
+
+/* ---------- Komponen ---------- */
+.btn{font-family:var(--font-display);font-weight:600;font-size:1.02rem;letter-spacing:.05em;text-transform:uppercase;
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  min-height:50px;padding:.55em 1.5em;border:0;border-radius:999px;cursor:pointer;color:var(--ink);
+  background:var(--yellow);box-shadow:0 5px 0 #E0B400;transition:transform .12s,box-shadow .12s,filter .12s;-webkit-tap-highlight-color:transparent}
+.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #E0B400}
+.btn.pink{background:var(--pink);box-shadow:0 5px 0 #EE9DBE}
+.btn.mint{background:var(--mint);box-shadow:0 5px 0 #86D6B2}
+.btn.lav{background:var(--lav);box-shadow:0 5px 0 #B3A1EE}
+.btn.ghost{background:#fff;box-shadow:0 5px 0 var(--blue);border:2px solid var(--blue)}
+.btn.big{min-height:58px;font-size:1.2rem;padding-inline:2em}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;filter:none}
+.btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--lav-deep);outline-offset:3px}
+.card{background:#fff;border:2px solid var(--blue);border-radius:var(--radius);padding:clamp(14px,3vw,24px);box-shadow:0 8px 22px rgba(70,90,150,.10);min-width:0}
+.card.pink{border-color:var(--pink)} .card.mint{border-color:var(--mint)} .card.lav{border-color:var(--lav)} .card.peach{border-color:var(--peach)} .card.yellow{border-color:var(--yellow)}
+.ptitle{font:700 clamp(1.6rem,4.6vw,2.5rem)/1.15 var(--font-display);text-wrap:balance}
+.ptitle span{background:linear-gradient(transparent 60%,var(--yellow) 60% 92%,transparent 92%);padding:0 .15em}
+.lead{font-size:1.05em;max-width:68ch}
+.guide{display:flex;align-items:center;gap:12px}
+.guide>svg{width:clamp(52px,9vw,76px);height:auto;aspect-ratio:120/100;flex:none}
+.guide p{position:relative;background:#fff;border:2px solid var(--lav);border-radius:18px;padding:10px 14px;font-weight:600;min-width:0}
+.guide p::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:#fff;border-left:2px solid var(--lav);border-bottom:2px solid var(--lav);transform:translateY(-50%) rotate(45deg)}
+.pill{display:inline-block;font:600 .78rem var(--font-display);letter-spacing:.09em;text-transform:uppercase;padding:.25em .85em;border-radius:999px;background:var(--blue);color:var(--ink)}
+.pill.y{background:var(--yellow)} .pill.m{background:var(--mint)} .pill.p{background:var(--pink)} .pill.l{background:var(--lav)} .pill.o{background:var(--peach)}
+
+/* ---------- Notasi matematika ---------- */
+.mf{font-family:var(--font-math);font-size:1.14em;white-space:nowrap}
+.mf i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .22em;line-height:1.15}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .3em .06em}
+.frac>span:last-child{padding:.08em .3em 0}
+.formula{background:var(--yellow-soft);border:2px dashed #E8BE12;border-radius:16px;padding:12px 14px;text-align:center;overflow-x:auto;font-family:var(--font-math);font-size:clamp(1.25rem,3.6vw,1.8rem);line-height:1.5}
+.formula small{display:block;font-family:var(--font-body);font-size:.62em;color:var(--ink-soft);margin-top:2px}
+.ans{display:inline-block;background:var(--yellow);border-radius:12px;padding:.3em .8em;font-weight:800}
+
+/* ---------- Cover ---------- */
+.cover{display:grid;gap:clamp(10px,2vh,22px);align-items:center;justify-items:center;text-align:center}
+.cover .txt{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8vh,18px);min-width:0}
+.title{font:700 clamp(2.3rem,min(11vw,13vh),4.8rem)/1.02 var(--font-display);display:flex;flex-wrap:wrap;justify-content:center;gap:.1em .18em;letter-spacing:.01em}
+.title .w{display:inline-block;padding:.02em .2em .06em;border-radius:.38em;transform:rotate(-1.6deg);box-shadow:0 .08em 0 rgba(52,48,90,.15)}
+.title .w1{background:var(--pink)} .title .w2{background:var(--yellow);transform:rotate(1.4deg)} .title .w3{background:var(--mint)}
+.subtitle{font:500 clamp(1.1rem,2.8vw,1.55rem)/1.3 var(--font-display);max-width:28ch;text-wrap:balance}
+.badge{font:600 .95rem var(--font-display);letter-spacing:.06em;background:#fff;border:2px solid var(--lav);border-radius:999px;padding:.35em 1.1em}
+.scene{width:100%;height:auto;max-width:560px;max-height:min(62dvh,520px);filter:drop-shadow(0 10px 18px rgba(70,90,150,.18))}
+@media (orientation:landscape) and (min-width:640px){
+  .cover{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);text-align:left}
+  .cover .txt{align-items:flex-start}
+  .title{justify-content:flex-start}
+  .scene{max-height:calc(100dvh - 150px)}
+}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.8s ease-in-out infinite}
+.crawl{animation:crawl 3.8s ease-in-out infinite}
+@keyframes crawl{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
+.flit{animation:flit 5s ease-in-out infinite}
+@keyframes flit{0%,100%{transform:translate(0,0)}25%{transform:translate(14px,-10px)}50%{transform:translate(26px,2px)}75%{transform:translate(8px,10px)}}
+.flap{transform-box:fill-box;transform-origin:center;animation:flap .45s ease-in-out infinite alternate}
+.drift{animation:drift 22s ease-in-out infinite alternate}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 6s ease-in-out infinite}
+
+/* ---------- Tujuan ---------- */
+.goals{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.goal{display:flex;align-items:flex-start;gap:12px;border-radius:18px;padding:14px;border:2px solid var(--c);background:var(--s);min-width:0}
+.goal .ic{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;border:2px solid var(--c)}
+.goal .ic svg{width:34px;height:40px}
+.goal p{font-weight:600}
+
+/* ---------- Materi ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:.35em 1em;border-radius:999px;border:2px solid var(--lav);background:#fff;font:600 .95rem var(--font-display);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--lav);border-color:var(--lav-deep)}
+.mat{display:flex;flex-direction:column;gap:14px}
+.mat h3{font:700 clamp(1.3rem,3.4vw,1.8rem)/1.2 var(--font-display)}
+.blk{display:flex;flex-direction:column;gap:8px}
+.ex{background:var(--mint-soft);border:2px solid var(--mint);border-radius:18px;padding:14px}
+.ex .q{font-weight:700}
+.steps{padding-left:1.4em}
+.note{background:var(--lav-soft);border-radius:14px;padding:10px 14px;font-size:.95em}
+.meaning{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.meaning div{background:var(--blue-soft);border-radius:12px;padding:8px 12px}
+.cmp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.cmp>div{border-radius:18px;padding:14px;border:2px solid var(--c);background:var(--s);display:flex;flex-direction:column;gap:8px;min-width:0}
+.cmp h4{font:700 1.25rem var(--font-display)}
+.cmp .row{display:flex;gap:6px;flex-wrap:wrap}
+.cmp .tag{font-family:var(--font-math);background:#fff;border:1.5px solid var(--c);border-radius:10px;padding:.05em .55em;white-space:nowrap}
+.matnav{display:flex;justify-content:flex-end;padding-top:4px}
+
+/* ---------- Contoh bertahap ---------- */
+.stagelist{display:flex;flex-direction:column;gap:10px}
+.st{border-radius:16px;padding:12px 14px;background:var(--s,#fff);border:2px solid var(--c,var(--blue));animation:pageIn .4s both}
+.st h4{font:600 .9rem var(--font-display);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.st.final{background:var(--yellow-soft);border-color:#E8BE12}
+.progtxt{font-weight:700;color:var(--ink-soft);font-size:.92rem}
+.exctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+
+/* ---------- Latihan ---------- */
+.qhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.qind{font:700 1.05rem var(--font-display);background:var(--lav);border-radius:999px;padding:.2em 1em}
+.qdots{display:flex;gap:6px}
+.qdots i{width:14px;height:14px;border-radius:50%;background:var(--blue-soft);border:2px solid var(--blue)}
+.qdots i.cur{border-color:var(--lav-deep);background:var(--lav)}
+.qdots i.ok{background:var(--mint);border-color:var(--mint-deep)}
+.qdots i.no{background:var(--pink);border-color:var(--pink-deep)}
+.qtext{font-size:1.08em;font-weight:600;margin-block:12px 14px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.opt{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border:2px solid var(--blue);border-radius:16px;background:#fff;cursor:pointer;transition:background .15s,border-color .15s;min-width:0}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt:focus-within{outline:3px solid var(--lav-deep);outline-offset:2px}
+.opt .l{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);font:700 1rem var(--font-display);border:2px solid var(--blue)}
+.opt .t{font-family:var(--font-math);font-size:1.18em;min-width:0}
+.opt.sel{background:var(--lav-soft);border-color:var(--lav-deep)}
+.opt.sel .l{background:var(--lav)}
+.opt.ok{background:var(--mint-soft);border-color:var(--mint-deep)}
+.opt.ok .l{background:var(--mint);border-color:var(--mint-deep)}
+.opt.no{background:var(--pink-soft);border-color:var(--pink-deep)}
+.opt.no .l{background:var(--pink);border-color:var(--pink-deep)}
+.opt.locked{cursor:default}
+.qact{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.fb{margin-top:14px;border-radius:16px;padding:14px;border:2px solid;display:flex;gap:12px;align-items:flex-start;animation:pageIn .35s both}
+.fb.ok{background:var(--mint-soft);border-color:var(--mint-deep)}
+.fb.no{background:var(--pink-soft);border-color:var(--pink-deep)}
+.fb .mark{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.fb.ok .mark{background:var(--mint-deep)} .fb.no .mark{background:var(--pink-deep)}
+.fb .mark svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.fb h4{font:700 1.2rem var(--font-display);letter-spacing:.04em}
+.fb.ok h4{color:var(--mint-deep)} .fb.no h4{color:var(--pink-deep)}
+.fb .body{min-width:0}
+.result{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.score{font:700 clamp(3.4rem,14vw,5.5rem)/1 var(--font-display)}
+.score small{font-size:.35em;color:var(--ink-soft)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px}
+.stats div{border-radius:16px;padding:10px;font-weight:700}
+.stats .g{background:var(--mint-soft);border:2px solid var(--mint)}
+.stats .r{background:var(--pink-soft);border:2px solid var(--pink)}
+.stats b{display:block;font:700 2rem/1.1 var(--font-display)}
+.flrow{display:flex;gap:6px;justify-content:center}
+.flrow svg{width:clamp(34px,8vw,48px);height:auto;aspect-ratio:80/110}
+.flrow .off{filter:grayscale(1) opacity(.4)}
+.review{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.review span{font-weight:700;font-size:.9rem;padding:.2em .8em;border-radius:999px;border:2px solid}
+.review .ok{background:var(--mint-soft);border-color:var(--mint-deep);color:var(--mint-deep)}
+.review .no{background:var(--pink-soft);border-color:var(--pink-deep);color:var(--pink-deep)}
+
+/* ---------- Refleksi ---------- */
+.rq{display:flex;flex-direction:column;gap:10px}
+.rq h3{font:600 1.15rem/1.3 var(--font-display)}
+.ropts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.ropts .opt{min-height:50px}
+.ropts .opt .l{width:28px;height:28px;border-radius:50%}
+.ropts .opt .l::after{content:"";width:12px;height:12px;border-radius:50%;background:transparent}
+.ropts .opt.sel .l::after{background:var(--lav-deep)}
+.ropts .opt .t{font-family:var(--font-body);font-size:1em;font-weight:700}
+textarea{width:100%;min-height:120px;resize:vertical;font:inherit;color:var(--ink);padding:12px 14px;border:2px solid var(--blue);border-radius:16px;background:#fff}
+textarea:focus-visible{border-color:var(--lav-deep)}
+.cnt{font-size:.85rem;color:var(--ink-soft);text-align:right}
+.warn{color:var(--pink-deep);font-weight:700}
+.summary{display:flex;flex-direction:column;gap:8px;animation:pageIn .4s both}
+.summary dl{margin:0;display:grid;gap:8px}
+.summary dt{font:600 .85rem var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.summary dd{margin:0 0 4px;font-weight:700;overflow-wrap:anywhere}
+
+/* ---------- Penutup ---------- */
+.end{display:grid;gap:clamp(10px,2vh,22px);align-items:center;justify-items:center;text-align:center}
+.end .txt{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:60ch}
+.end h2{font:700 clamp(1.9rem,6vw,3.2rem)/1.1 var(--font-display);text-wrap:balance}
+.end h2 span{background:linear-gradient(transparent 58%,var(--pink) 58% 92%,transparent 92%);padding:0 .12em}
+@media (orientation:landscape) and (min-width:640px){
+  .end{grid-template-columns:minmax(0,1fr) minmax(0,1fr);text-align:left}
+  .end .txt{align-items:flex-start}
+  .scene.s2{max-height:calc(100dvh - 150px)}
+}
+
+/* ---------- Layar pendek (HP landscape) ---------- */
+@media (max-height:520px){
+  .stage>.wrap{padding-block:10px 14px}
+  .btn{min-height:44px;font-size:.95rem;padding-inline:1.2em}
+  .btn.big{min-height:48px;font-size:1.05rem}
+  .nav .wrap{padding-block:6px}
+  .top .wrap{padding-block:3px}
+  .guide>svg{width:48px}
+  .card{padding:12px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<!-- Aset gambar yang dipakai berulang: lebah, ulat, bunga, kupu-kupu -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="beeClip"><ellipse cx="56" cy="62" rx="44" ry="30"/></clipPath>
+    <symbol id="bee" viewBox="0 0 120 100">
+      <ellipse cx="48" cy="26" rx="14" ry="22" transform="rotate(-18 48 26)" fill="#EAF6FF" stroke="#8CC6F0" stroke-width="2.5"/>
+      <ellipse cx="68" cy="24" rx="13" ry="20" transform="rotate(16 68 24)" fill="#F6FBFF" stroke="#8CC6F0" stroke-width="2.5"/>
+      <path d="M14 63 L3 57 L6 70 Z" fill="#4A3B33" stroke="#4A3B33" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="56" cy="62" rx="44" ry="30" fill="#FFD84D"/>
+      <g clip-path="url(#beeClip)"><rect x="24" y="20" width="12" height="90" fill="#4A3B33"/><rect x="43" y="20" width="12" height="90" fill="#4A3B33"/></g>
+      <ellipse cx="56" cy="62" rx="44" ry="30" fill="none" stroke="#4A3B33" stroke-width="3"/>
+      <path d="M72 36 Q68 22 60 16" stroke="#4A3B33" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="59" cy="15" r="4.5" fill="#4A3B33"/>
+      <path d="M90 38 Q96 24 106 20" stroke="#4A3B33" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="107" cy="19" r="4.5" fill="#4A3B33"/>
+      <circle cx="74" cy="56" r="5.5" fill="#3B2F2F"/><circle cx="76" cy="54" r="1.9" fill="#fff"/>
+      <circle cx="90" cy="56" r="5.5" fill="#3B2F2F"/><circle cx="92" cy="54" r="1.9" fill="#fff"/>
+      <circle cx="66" cy="68" r="4.5" fill="#FF9DB8" opacity=".85"/><circle cx="98" cy="68" r="4.5" fill="#FF9DB8" opacity=".85"/>
+      <path d="M75 68 Q82 77 89 68" stroke="#3B2F2F" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cat" viewBox="0 0 150 90">
+      <g fill="#F8A5C2"><rect x="14" y="68" width="8" height="14" rx="4"/><rect x="36" y="68" width="8" height="14" rx="4"/><rect x="60" y="68" width="8" height="14" rx="4"/><rect x="84" y="68" width="8" height="14" rx="4"/><rect x="108" y="70" width="8" height="14" rx="4"/></g>
+      <g stroke="#3E8E63" stroke-width="3">
+        <circle cx="20" cy="60" r="14" fill="#8FDDA8"/><circle cx="42" cy="56" r="16" fill="#A6E8BA"/>
+        <circle cx="66" cy="54" r="17" fill="#8FDDA8"/><circle cx="90" cy="54" r="17" fill="#A6E8BA"/>
+        <circle cx="116" cy="46" r="24" fill="#C6F2D0"/>
+      </g>
+      <g fill="#E6FAEC"><circle cx="40" cy="50" r="3.5"/><circle cx="64" cy="47" r="4"/><circle cx="88" cy="47" r="4"/><circle cx="18" cy="55" r="3"/></g>
+      <path d="M106 24 Q100 10 94 8" stroke="#3E8E63" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="93" cy="8" r="4.5" fill="#FF9DB8" stroke="#3E8E63" stroke-width="2"/>
+      <path d="M126 24 Q132 10 140 8" stroke="#3E8E63" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="141" cy="8" r="4.5" fill="#FF9DB8" stroke="#3E8E63" stroke-width="2"/>
+      <circle cx="108" cy="42" r="5.5" fill="#2F3B35"/><circle cx="110" cy="40" r="1.9" fill="#fff"/>
+      <circle cx="126" cy="42" r="5.5" fill="#2F3B35"/><circle cx="128" cy="40" r="1.9" fill="#fff"/>
+      <circle cx="102" cy="53" r="4.5" fill="#FF9DB8" opacity=".85"/><circle cx="132" cy="53" r="4.5" fill="#FF9DB8" opacity=".85"/>
+      <path d="M109 54 Q117 62 125 54" stroke="#2F3B35" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sunflower" viewBox="0 0 80 110">
+      <path d="M40 52 L40 106" stroke="#5CBF82" stroke-width="5" stroke-linecap="round"/>
+      <path d="M40 82 Q20 72 12 86 Q28 96 40 88 Z" fill="#7FD6A0"/><path d="M40 90 Q60 80 68 94 Q52 104 40 96 Z" fill="#7FD6A0"/>
+      <g fill="#FFD84D" stroke="#EDB600" stroke-width="1.5">
+        <ellipse cx="40" cy="18" rx="7.5" ry="14"/>
+        <ellipse cx="40" cy="18" rx="7.5" ry="14" transform="rotate(30 40 38)"/><ellipse cx="40" cy="18" rx="7.5" ry="14" transform="rotate(60 40 38)"/>
+        <ellipse cx="40" cy="18" rx="7.5" ry="14" transform="rotate(90 40 38)"/><ellipse cx="40" cy="18" rx="7.5" ry="14" transform="rotate(120 40 38)"/>
+        <ellipse cx="40" cy="18" rx="7.5" ry="14" transform="rotate(150 40 38)"/><ellipse cx="40" cy="18" rx="7.5" ry="14" transform="rotate(180 40 38)"/>
+        <ellipse cx="40" cy="18" rx="7.5" ry="14" transform="rotate(210 40 38)"/><ellipse cx="40" cy="18" rx="7.5" ry="14" transform="rotate(240 40 38)"/>
+        <ellipse cx="40" cy="18" rx="7.5" ry="14" transform="rotate(270 40 38)"/><ellipse cx="40" cy="18" rx="7.5" ry="14" transform="rotate(300 40 38)"/>
+        <ellipse cx="40" cy="18" rx="7.5" ry="14" transform="rotate(330 40 38)"/>
+      </g>
+      <circle cx="40" cy="38" r="13" fill="#9A6643" stroke="#6F4630" stroke-width="2"/>
+      <g fill="#6F4630"><circle cx="35" cy="34" r="1.6"/><circle cx="43" cy="33" r="1.6"/><circle cx="40" cy="39" r="1.6"/><circle cx="34" cy="42" r="1.6"/><circle cx="46" cy="42" r="1.6"/></g>
+    </symbol>
+    <symbol id="tulip" viewBox="0 0 80 110">
+      <path d="M40 54 L40 106" stroke="#5CBF82" stroke-width="5" stroke-linecap="round"/>
+      <path d="M40 100 Q20 90 18 66 Q38 76 40 100Z" fill="#7FD6A0"/><path d="M40 96 Q60 86 62 64 Q42 74 40 96Z" fill="#7FD6A0"/>
+      <path d="M22 14 Q20 52 40 54 Q60 52 58 14 L49 26 L40 10 L31 26 Z" fill="#FF9CC2" stroke="#D9578F" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M31 26 L40 10 L49 26 Q46 44 40 52 Q34 44 31 26Z" fill="#FFC8DD"/>
+    </symbol>
+    <symbol id="rose" viewBox="0 0 80 110">
+      <path d="M40 52 L40 106" stroke="#5CBF82" stroke-width="5" stroke-linecap="round"/>
+      <path d="M40 84 Q22 76 14 88 Q30 98 40 90 Z" fill="#7FD6A0"/><path d="M40 92 Q58 84 66 96 Q50 106 40 98 Z" fill="#7FD6A0"/>
+      <g fill="#FFB3CC" stroke="#D9578F" stroke-width="2"><circle cx="22" cy="32" r="10"/><circle cx="58" cy="32" r="10"/><circle cx="40" cy="14" r="10"/><circle cx="40" cy="50" r="10"/></g>
+      <circle cx="40" cy="32" r="20" fill="#FFB3CC" stroke="#D9578F" stroke-width="2"/>
+      <circle cx="40" cy="32" r="13" fill="#FF8FB5"/>
+      <path d="M40 32 m-5 0 a5 5 0 1 1 5 5 a9 9 0 1 1 -9 -9 a13 13 0 0 1 20 8" stroke="#B8326A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="daisy" viewBox="0 0 80 110">
+      <path d="M40 48 L40 106" stroke="#5CBF82" stroke-width="5" stroke-linecap="round"/>
+      <path d="M40 84 Q22 76 14 88 Q30 98 40 90 Z" fill="#7FD6A0"/><path d="M40 92 Q58 84 66 96 Q50 106 40 98 Z" fill="#7FD6A0"/>
+      <g fill="currentColor" stroke="#fff" stroke-opacity=".75" stroke-width="1.5">
+        <ellipse cx="40" cy="17" rx="7" ry="13"/>
+        <ellipse cx="40" cy="17" rx="7" ry="13" transform="rotate(45 40 34)"/><ellipse cx="40" cy="17" rx="7" ry="13" transform="rotate(90 40 34)"/>
+        <ellipse cx="40" cy="17" rx="7" ry="13" transform="rotate(135 40 34)"/><ellipse cx="40" cy="17" rx="7" ry="13" transform="rotate(180 40 34)"/>
+        <ellipse cx="40" cy="17" rx="7" ry="13" transform="rotate(225 40 34)"/><ellipse cx="40" cy="17" rx="7" ry="13" transform="rotate(270 40 34)"/>
+        <ellipse cx="40" cy="17" rx="7" ry="13" transform="rotate(315 40 34)"/>
+      </g>
+      <circle cx="40" cy="34" r="9" fill="#FFD84D" stroke="#EDB600" stroke-width="2"/>
+    </symbol>
+    <symbol id="butterfly" viewBox="0 0 60 48">
+      <g fill="currentColor" stroke="#4A3B33" stroke-width="1.6">
+        <ellipse cx="17" cy="16" rx="15" ry="12" transform="rotate(-22 17 16)"/><ellipse cx="43" cy="16" rx="15" ry="12" transform="rotate(22 43 16)"/>
+        <ellipse cx="21" cy="34" rx="10" ry="9" transform="rotate(20 21 34)"/><ellipse cx="39" cy="34" rx="10" ry="9" transform="rotate(-20 39 34)"/>
+      </g>
+      <g fill="#fff" opacity=".75"><circle cx="15" cy="15" r="4"/><circle cx="45" cy="15" r="4"/><circle cx="21" cy="34" r="2.8"/><circle cx="39" cy="34" r="2.8"/></g>
+      <rect x="27.5" y="10" width="5" height="28" rx="2.5" fill="#4A3B33"/>
+      <path d="M29 11 Q25 3 20 2 M31 11 Q35 3 40 2" stroke="#4A3B33" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Latar taman: matahari, awan, rumput, bunga kecil, kupu-kupu -->
+<div class="bg" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud c1"><svg viewBox="0 0 120 50"><g fill="currentColor"><ellipse cx="60" cy="34" rx="50" ry="14"/><circle cx="40" cy="26" r="16"/><circle cx="72" cy="22" r="20"/></g></svg></div>
+  <div class="cloud c2"><svg viewBox="0 0 120 50"><g fill="currentColor"><ellipse cx="60" cy="34" rx="50" ry="14"/><circle cx="44" cy="26" r="15"/><circle cx="78" cy="24" r="17"/></g></svg></div>
+  <svg class="hills" viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 70 Q200 10 420 60 T820 50 T1200 70 V160 H0Z" fill="#CFF3E1"/><path d="M0 112 Q240 62 520 106 T1200 98 V160 H0Z" fill="#B6EBCF"/></svg>
+  <span class="gf" style="--l:3%;--d:-1s;color:#FFA8C8"><svg viewBox="0 0 80 110"><use href="#daisy"/></svg></span>
+  <span class="gf" style="--l:13%;--d:-3s"><svg viewBox="0 0 80 110"><use href="#tulip"/></svg></span>
+  <span class="gf" style="--l:27%;--d:-2s;color:#C8B6FF"><svg viewBox="0 0 80 110"><use href="#daisy"/></svg></span>
+  <span class="gf" style="--l:44%;--d:-4s"><svg viewBox="0 0 80 110"><use href="#sunflower"/></svg></span>
+  <span class="gf" style="--l:58%;--d:-1.5s;color:#FFC3A0"><svg viewBox="0 0 80 110"><use href="#daisy"/></svg></span>
+  <span class="gf" style="--l:72%;--d:-3.5s"><svg viewBox="0 0 80 110"><use href="#rose"/></svg></span>
+  <span class="gf" style="--l:86%;--d:-2.5s;color:#A9D8FF"><svg viewBox="0 0 80 110"><use href="#daisy"/></svg></span>
+  <span class="gf" style="--l:94%;--d:-.5s"><svg viewBox="0 0 80 110"><use href="#tulip"/></svg></span>
+  <span class="bfly b1" style="color:#C8B6FF"><svg viewBox="0 0 60 48"><use href="#butterfly"/></svg></span>
+  <span class="bfly b2" style="color:#FFA8C8"><svg viewBox="0 0 60 48"><use href="#butterfly"/></svg></span>
+  <span class="bfly b3" style="color:#FFD84D"><svg viewBox="0 0 60 48"><use href="#butterfly"/></svg></span>
+</div>
+
+<div class="app">
+  <header class="top">
+    <div class="wrap">
+      <div class="brand"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#bee"/></svg><span>Math Flower Garden</span></div>
+      <div class="plabel" id="plabel" aria-live="polite"></div>
+      <div class="dots" id="dots" role="group" aria-label="Navigasi halaman"></div>
+    </div>
+    <div class="pbar" aria-hidden="true"><i id="pfill"></i></div>
+  </header>
+
+  <main class="stage">
+    <div class="wrap">
+
+      <!-- HALAMAN 1: PEMBUKA -->
+      <section class="page cover" id="p-cover" aria-label="Halaman pembuka">
+        <div class="txt">
+          <h1 class="title"><span class="w w1">MATH</span> <span class="w w2">FLOWER</span> <span class="w w3">GARDEN</span></h1>
+          <p class="subtitle">Petualangan Seru di Taman Kaidah Pencacahan</p>
+          <p class="badge">Matematika Wajib Kelas XII SMA</p>
+          <button class="btn big" type="button" id="startBtn">Mulai Belajar
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <svg class="scene" viewBox="0 0 640 480" role="img" aria-label="Taman bunga dengan lebah, ulat hijau, kupu-kupu, dan bunga warna-warni">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FF"/><stop offset="1" stop-color="#EAF7FF"/></linearGradient>
+            <clipPath id="sceneClip"><rect width="640" height="480" rx="34"/></clipPath>
+          </defs>
+          <g clip-path="url(#sceneClip)">
+            <rect width="640" height="480" fill="url(#skyG)"/>
+            <g class="pulse"><circle cx="540" cy="88" r="62" fill="#FFE98A" opacity=".45"/><circle cx="540" cy="88" r="42" fill="#FFD84D"/></g>
+            <g class="drift" fill="#fff"><ellipse cx="124" cy="90" rx="48" ry="20"/><circle cx="102" cy="76" r="22"/><circle cx="142" cy="72" r="26"/></g>
+            <g class="drift" fill="#fff" opacity=".92" style="animation-direction:alternate-reverse"><ellipse cx="360" cy="54" rx="36" ry="14"/><circle cx="346" cy="44" r="15"/><circle cx="376" cy="42" r="18"/></g>
+            <path d="M0 300 Q110 230 240 288 T480 276 T640 292 V480 H0Z" fill="#CDF2E0"/>
+            <g><rect x="64" y="248" width="12" height="60" rx="5" fill="#D9A98C"/><circle cx="70" cy="234" r="34" fill="#8EDBAA"/><circle cx="48" cy="252" r="24" fill="#7CCF9A"/><circle cx="94" cy="250" r="24" fill="#7CCF9A"/>
+              <g fill="#FFB3CC"><circle cx="58" cy="226" r="4"/><circle cx="82" cy="240" r="4"/><circle cx="46" cy="250" r="4"/><circle cx="96" cy="254" r="4"/><circle cx="72" cy="214" r="4"/></g></g>
+            <g><rect x="566" y="244" width="10" height="52" rx="5" fill="#D9A98C"/><circle cx="571" cy="232" r="28" fill="#8EDBAA"/><circle cx="552" cy="246" r="20" fill="#7CCF9A"/><circle cx="592" cy="246" r="20" fill="#7CCF9A"/>
+              <g fill="#FFE066"><circle cx="560" cy="226" r="3.5"/><circle cx="582" cy="238" r="3.5"/><circle cx="550" cy="248" r="3.5"/><circle cx="594" cy="250" r="3.5"/></g></g>
+            <path d="M0 352 Q150 296 300 346 T640 330 V480 H0Z" fill="#B9EBD1"/>
+            <path d="M312 326 C336 352 276 368 300 398 C320 420 270 452 262 480 L372 480 C366 452 392 430 366 400 C340 372 380 352 340 326 Z" fill="#FFDFC9"/>
+            <path d="M326 334 C340 352 290 372 318 400 C338 422 318 452 318 476" stroke="#FFF3E8" stroke-width="3" stroke-dasharray="6 10" stroke-linecap="round" fill="none"/>
+            <path d="M0 412 Q160 374 320 406 T640 398 V480 H0Z" fill="#A6E3C2"/>
+            <g class="sway"><use href="#sunflower" x="20" y="318" width="70" height="96"/></g>
+            <g class="sway" style="animation-delay:-1.5s"><use href="#tulip" x="96" y="352" width="52" height="72"/></g>
+            <g class="sway" style="animation-delay:-3s"><use href="#rose" x="150" y="380" width="48" height="66"/></g>
+            <g class="sway" style="animation-delay:-2s;color:#FFA8C8"><use href="#daisy" x="206" y="404" width="40" height="55"/></g>
+            <g class="sway" style="animation-delay:-4s;color:#A9D8FF"><use href="#daisy" x="222" y="350" width="44" height="60"/></g>
+            <g class="sway" style="animation-delay:-1s;color:#FFC3A0"><use href="#daisy" x="404" y="336" width="48" height="66"/></g>
+            <g class="sway" style="animation-delay:-2.5s"><use href="#sunflower" x="514" y="326" width="68" height="94"/></g>
+            <g class="sway" style="animation-delay:-3.5s;color:#C8B6FF"><use href="#daisy" x="566" y="374" width="52" height="72"/></g>
+            <g class="crawl"><use href="#cat" x="392" y="388" width="132" height="79"/></g>
+            <g class="bob"><use href="#bee" x="236" y="132" width="132" height="110"/></g>
+            <g class="flit" style="color:#C8B6FF"><g class="flap"><use href="#butterfly" x="150" y="170" width="46" height="37"/></g></g>
+            <g class="flit" style="color:#FFA8C8;animation-delay:-2.5s"><g class="flap"><use href="#butterfly" x="450" y="190" width="40" height="32"/></g></g>
+          </g>
+        </svg>
+      </section>
+
+      <!-- HALAMAN 2: TUJUAN -->
+      <section class="page" id="p-tujuan" aria-label="Tujuan pembelajaran" hidden>
+        <h2 class="ptitle"><span>Apa yang Akan Kita Pelajari?</span></h2>
+        <div class="guide"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#bee"/></svg>
+          <p>Halo, aku Lebi! Ini lima target kita di taman hari ini.</p></div>
+        <p class="lead"><b>Setelah mengikuti pembelajaran ini, peserta didik diharapkan mampu:</b></p>
+        <div class="goals">
+          <div class="goal" style="--c:var(--yellow);--s:var(--yellow-soft)"><span class="ic"><svg viewBox="0 0 80 110" aria-hidden="true"><use href="#sunflower"/></svg></span><p>Memahami pengertian dan konsep dasar kaidah pencacahan.</p></div>
+          <div class="goal" style="--c:var(--blue);--s:var(--blue-soft)"><span class="ic"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#bee"/></svg></span><p>Menjelaskan aturan penjumlahan dan aturan perkalian.</p></div>
+          <div class="goal" style="--c:var(--pink);--s:var(--pink-soft)"><span class="ic"><svg viewBox="0 0 80 110" aria-hidden="true"><use href="#tulip"/></svg></span><p>Memahami konsep faktorial, permutasi, dan kombinasi.</p></div>
+          <div class="goal" style="--c:var(--lav);--s:var(--lav-soft)"><span class="ic"><svg viewBox="0 0 80 110" aria-hidden="true"><use href="#rose"/></svg></span><p>Membedakan penggunaan permutasi dan kombinasi.</p></div>
+          <div class="goal" style="--c:var(--mint);--s:var(--mint-soft)"><span class="ic"><svg viewBox="0 0 150 90" aria-hidden="true"><use href="#cat"/></svg></span><p>Menyelesaikan permasalahan sederhana menggunakan kaidah pencacahan.</p></div>
+        </div>
+        <div><button class="btn" type="button" data-go="next">Lanjut
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </section>
+
+      <!-- HALAMAN 3: MATERI -->
+      <section class="page" id="p-materi" aria-label="Materi pembelajaran" hidden>
+        <h2 class="ptitle"><span>Yuk, Kenali Kaidah Pencacahan!</span></h2>
+        <div class="guide"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#bee"/></svg>
+          <p>Kaidah pencacahan adalah aturan dalam matematika yang digunakan untuk menghitung banyaknya kemungkinan suatu kejadian tanpa harus menuliskan semua kemungkinan satu per satu.</p></div>
+        <div class="chips" id="matChips" role="group" aria-label="Pilih materi"></div>
+
+        <div class="card yellow">
+          <!-- Materi 1 -->
+          <article class="mat" data-chip="1 · Penjumlahan">
+            <div><span class="pill y">Materi 1</span></div>
+            <h3>Aturan Penjumlahan</h3>
+            <div class="blk"><span class="pill">Pengertian</span>
+              <p>Jika terdapat beberapa pilihan yang saling terpisah dan hanya satu pilihan yang akan diambil, banyak pilihan dihitung dengan menjumlahkan banyak kemungkinan pada setiap kelompok. Kata kunci: <b>atau</b>.</p></div>
+            <div class="blk"><span class="pill y">Rumus</span>
+              <div class="formula"><i>n</i>(<i>A</i>) + <i>n</i>(<i>B</i>)<small>Dapat diperluas untuk lebih dari dua kelompok.</small></div></div>
+            <div class="blk"><span class="pill m">Contoh</span>
+              <div class="ex">
+                <p class="q">Di taman ada 5 bunga mawar dan 4 bunga tulip. Lebah hanya akan hinggap di satu bunga, mawar atau tulip. Berapa banyak pilihan bunga untuk lebah?</p>
+                <ol class="steps">
+                  <li>Diketahui <span class="mf"><i>n</i>(<i>A</i>) = 5</span> (mawar) dan <span class="mf"><i>n</i>(<i>B</i>) = 4</span> (tulip).</li>
+                  <li>Lebah memilih mawar <b>atau</b> tulip, tidak keduanya, sehingga gunakan aturan penjumlahan.</li>
+                  <li><span class="mf"><i>n</i>(<i>A</i>) + <i>n</i>(<i>B</i>) = 5 + 4 = 9</span></li>
+                </ol>
+                <p>Jawaban: <span class="ans">9 pilihan bunga</span></p>
+              </div></div>
+            <div class="matnav"><button class="btn mint" type="button" data-mat="next">Materi berikutnya <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </article>
+
+          <!-- Materi 2 -->
+          <article class="mat" data-chip="2 · Perkalian" hidden>
+            <div><span class="pill y">Materi 2</span></div>
+            <h3>Aturan Perkalian</h3>
+            <div class="blk"><span class="pill">Pengertian</span>
+              <p>Aturan perkalian digunakan ketika suatu kegiatan terdiri atas beberapa tahap yang dilakukan secara berurutan. Jika tahap pertama dapat dilakukan dengan <i>n</i>(<i>A</i>) cara dan tahap kedua dengan <i>n</i>(<i>B</i>) cara, maka seluruh kegiatan dapat dilakukan dengan <i>n</i>(<i>A</i>) × <i>n</i>(<i>B</i>) cara. Kata kunci: <b>dan</b>.</p></div>
+            <div class="blk"><span class="pill y">Rumus</span>
+              <div class="formula"><i>n</i>(<i>A</i>) × <i>n</i>(<i>B</i>)<small>Dapat diperluas untuk lebih dari dua tahap.</small></div></div>
+            <div class="blk"><span class="pill m">Contoh</span>
+              <div class="ex">
+                <p class="q">Lebah merangkai bunga dengan 1 jenis bunga dari 3 pilihan (mawar, tulip, matahari) dan 1 pita dari 2 pilihan (merah muda, kuning). Berapa banyak rangkaian berbeda yang dapat dibuat?</p>
+                <ol class="steps">
+                  <li>Tahap 1 memilih bunga: <span class="mf"><i>n</i>(<i>A</i>) = 3</span>. Tahap 2 memilih pita: <span class="mf"><i>n</i>(<i>B</i>) = 2</span>.</li>
+                  <li>Kedua tahap dilakukan berurutan, sehingga gunakan aturan perkalian.</li>
+                  <li><span class="mf"><i>n</i>(<i>A</i>) × <i>n</i>(<i>B</i>) = 3 × 2 = 6</span></li>
+                </ol>
+                <p>Jawaban: <span class="ans">6 rangkaian</span></p>
+              </div></div>
+            <div class="matnav"><button class="btn mint" type="button" data-mat="next">Materi berikutnya <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </article>
+
+          <!-- Materi 3 -->
+          <article class="mat" data-chip="3 · Faktorial" hidden>
+            <div><span class="pill y">Materi 3</span></div>
+            <h3>Faktorial</h3>
+            <div class="blk"><span class="pill">Pengertian</span>
+              <p>Faktorial dari bilangan bulat positif <i>n</i>, ditulis <i>n</i>!, adalah hasil kali bilangan bulat positif secara berurutan dari <i>n</i> turun sampai 1.</p></div>
+            <div class="blk"><span class="pill y">Rumus</span>
+              <div class="formula"><i>n</i>! = <i>n</i> × (<i>n</i> − 1) × (<i>n</i> − 2) × … × 1<small>Ditetapkan juga: 0! = 1</small></div></div>
+            <div class="blk"><span class="pill m">Contoh</span>
+              <div class="ex">
+                <p class="q">Hitunglah 5!</p>
+                <ol class="steps">
+                  <li>Kalikan bilangan dari 5 turun sampai 1.</li>
+                  <li><span class="mf">5! = 5 × 4 × 3 × 2 × 1 = 120</span></li>
+                </ol>
+                <p>Jawaban: <span class="ans">5! = 120</span></p>
+              </div>
+              <p class="note"><b>Tips:</b> <span class="mf"><i>n</i>! = <i>n</i> × (<i>n</i> − 1)!</span>, sehingga <span class="mf">5! = 5 × 4!</span>. Nilai 0! = 1 disepakati agar rumus permutasi dan kombinasi tetap berlaku untuk semua kasus.</p></div>
+            <div class="matnav"><button class="btn mint" type="button" data-mat="next">Materi berikutnya <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </article>
+
+          <!-- Materi 4 -->
+          <article class="mat" data-chip="4 · Permutasi" hidden>
+            <div><span class="pill y">Materi 4</span></div>
+            <h3>Permutasi</h3>
+            <div class="blk"><span class="pill">Pengertian</span>
+              <p>Permutasi adalah cara menyusun atau memilih objek <b>dengan memperhatikan urutan</b>. Susunan AB berbeda dengan susunan BA.</p></div>
+            <div class="blk"><span class="pill y">Rumus</span>
+              <div class="formula"><i>P</i>(<i>n</i>,<i>r</i>) = <span class="frac"><span><i>n</i>!</span><span>(<i>n</i> − <i>r</i>)!</span></span></div>
+              <div class="meaning"><div><span class="mf"><i>n</i></span> = jumlah seluruh objek</div><div><span class="mf"><i>r</i></span> = jumlah objek yang dipilih</div></div></div>
+            <div class="blk"><span class="pill m">Contoh</span>
+              <div class="ex">
+                <p class="q">Dari 5 bunga berbeda, dipilih 3 bunga lalu disusun dalam satu baris pot. Berapa banyak susunan yang mungkin?</p>
+                <ol class="steps">
+                  <li>Urutan diperhatikan (bunga di pot pertama berbeda dengan di pot kedua), sehingga gunakan permutasi dengan <span class="mf"><i>n</i> = 5</span> dan <span class="mf"><i>r</i> = 3</span>.</li>
+                  <li><span class="mf"><i>P</i>(5,3) = <span class="frac"><span>5!</span><span>(5 − 3)!</span></span> = <span class="frac"><span>5!</span><span>2!</span></span></span></span></li>
+                  <li><span class="mf"><span class="frac"><span>5 × 4 × 3 × 2!</span><span>2!</span></span> = 5 × 4 × 3 = 60</span></li>
+                </ol>
+                <p>Jawaban: <span class="ans">60 susunan</span></p>
+              </div></div>
+            <div class="matnav"><button class="btn mint" type="button" data-mat="next">Materi berikutnya <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </article>
+
+          <!-- Materi 5 -->
+          <article class="mat" data-chip="5 · Kombinasi" hidden>
+            <div><span class="pill y">Materi 5</span></div>
+            <h3>Kombinasi</h3>
+            <div class="blk"><span class="pill">Pengertian</span>
+              <p>Kombinasi adalah cara memilih beberapa objek <b>tanpa memperhatikan urutan</b>. Pilihan AB sama dengan pilihan BA.</p></div>
+            <div class="blk"><span class="pill y">Rumus</span>
+              <div class="formula"><i>C</i>(<i>n</i>,<i>r</i>) = <span class="frac"><span><i>n</i>!</span><span><i>r</i>! × (<i>n</i> − <i>r</i>)!</span></span></div>
+              <div class="meaning"><div><span class="mf"><i>n</i></span> = jumlah seluruh objek</div><div><span class="mf"><i>r</i></span> = jumlah objek yang dipilih</div></div></div>
+            <div class="blk"><span class="pill m">Contoh</span>
+              <div class="ex">
+                <p class="q">Dari 5 bunga berbeda, dipilih 3 bunga untuk dimasukkan ke dalam satu vas. Berapa banyak cara memilihnya?</p>
+                <ol class="steps">
+                  <li>Di dalam vas, urutan bunga tidak diperhatikan, sehingga gunakan kombinasi dengan <span class="mf"><i>n</i> = 5</span> dan <span class="mf"><i>r</i> = 3</span>.</li>
+                  <li><span class="mf"><i>C</i>(5,3) = <span class="frac"><span>5!</span><span>3! × 2!</span></span></span></li>
+                  <li><span class="mf"><span class="frac"><span>5 × 4 × 3!</span><span>3! × 2 × 1</span></span> = <span class="frac"><span>20</span><span>2</span></span> = 10</span></li>
+                </ol>
+                <p>Jawaban: <span class="ans">10 cara</span></p>
+              </div></div>
+            <div class="matnav"><button class="btn mint" type="button" data-mat="next">Bedakan Permutasi dan Kombinasi <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </article>
+
+          <!-- Pembeda -->
+          <article class="mat" data-chip="Beda P dan C" hidden>
+            <div><span class="pill l">Bedakan</span></div>
+            <h3>Permutasi atau Kombinasi?</h3>
+            <p>Dari 3 bunga (mawar <b>M</b>, tulip <b>T</b>, matahari <b>H</b>) akan dipilih 2 bunga.</p>
+            <div class="cmp">
+              <div style="--c:var(--pink);--s:var(--pink-soft)">
+                <h4>Permutasi</h4>
+                <p><b>Urutan diperhatikan.</b> Kata kunci: susunan, juara, ketua dan wakil, nomor urut.</p>
+                <div class="row"><span class="tag">MT</span><span class="tag">TM</span><span class="tag">MH</span><span class="tag">HM</span><span class="tag">TH</span><span class="tag">HT</span></div>
+                <p class="mf"><i>P</i>(3,2) = 3!/1! = 6 susunan</p>
+              </div>
+              <div style="--c:var(--blue);--s:var(--blue-soft)">
+                <h4>Kombinasi</h4>
+                <p><b>Urutan tidak diperhatikan.</b> Kata kunci: memilih, tim, kelompok, panitia tanpa jabatan.</p>
+                <div class="row"><span class="tag">{M, T}</span><span class="tag">{M, H}</span><span class="tag">{T, H}</span></div>
+                <p class="mf"><i>C</i>(3,2) = 3!/(2! × 1!) = 3 cara</p>
+              </div>
+            </div>
+            <p class="note"><b>Hubungan keduanya:</b> <span class="mf"><i>P</i>(<i>n</i>,<i>r</i>) = <i>C</i>(<i>n</i>,<i>r</i>) × <i>r</i>!</span>. Pada contoh tadi, <span class="mf">6 = 3 × 2!</span>. Pada contoh bunga di materi 4 dan 5, <span class="mf">60 = 10 × 3!</span>.</p>
+            <p class="note"><b>Cara cepat:</b> tanyakan, &ldquo;Kalau dua objek yang sama dipertukarkan, apakah hasilnya dianggap berbeda?&rdquo; Jika <b>ya</b>, pakai permutasi. Jika <b>tidak</b>, pakai kombinasi.</p>
+            <div class="matnav"><button class="btn" type="button" data-go="next">Lanjut ke contoh soal <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- HALAMAN 4: CONTOH SOAL -->
+      <section class="page" id="p-contoh" aria-label="Contoh soal dan pembahasan" hidden>
+        <h2 class="ptitle"><span>Mari Berlatih Bersama!</span></h2>
+        <div class="guide"><svg viewBox="0 0 150 90" aria-hidden="true" style="aspect-ratio:150/90"><use href="#cat"/></svg>
+          <p>Aku Uli! Pilih satu contoh, lalu buka langkahnya satu per satu.</p></div>
+        <div class="chips" id="exChips" role="group" aria-label="Pilih contoh soal"></div>
+        <div class="card mint" id="exCard" aria-live="polite"></div>
+      </section>
+
+      <!-- HALAMAN 5: LATIHAN -->
+      <section class="page" id="p-latihan" aria-label="Latihan soal interaktif" hidden>
+        <h2 class="ptitle"><span>Tantangan di Taman Bunga!</span></h2>
+        <div class="card lav" id="quizCard">
+          <div id="quizBox">
+            <div class="qhead"><span class="qind" id="qind"></span><span class="qdots" id="qdots" aria-hidden="true"></span></div>
+            <p class="qtext" id="qtext"></p>
+            <div class="opts" id="opts" role="radiogroup" aria-label="Pilihan jawaban"></div>
+            <div id="fb" aria-live="polite" tabindex="-1"></div>
+            <div class="qact">
+              <button class="btn" type="button" id="answerBtn" disabled>Jawab</button>
+              <button class="btn mint" type="button" id="nextQBtn" hidden>Soal Berikutnya <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="result" id="resultBox" hidden></div>
+        </div>
+      </section>
+
+      <!-- HALAMAN 6: REFLEKSI -->
+      <section class="page" id="p-refleksi" aria-label="Refleksi pembelajaran" hidden>
+        <h2 class="ptitle"><span>Bagaimana Petualangan Belajarmu?</span></h2>
+        <div class="guide"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#bee"/></svg>
+          <p>Yeay! Kamu sudah menyelesaikan petualangan di Math Flower Garden. Sekarang, yuk, renungkan apa yang sudah kamu pelajari!</p></div>
+        <form class="card pink" id="refForm" novalidate style="display:flex;flex-direction:column;gap:20px">
+          <fieldset class="rq" style="border:0;padding:0;margin:0;min-width:0" data-name="r1"><legend style="padding:0"><h3>1. Apakah kamu sudah memahami konsep dasar kaidah pencacahan?</h3></legend>
+            <div class="ropts" data-group="r1"></div></fieldset>
+          <fieldset class="rq" style="border:0;padding:0;margin:0;min-width:0" data-name="r2"><legend style="padding:0"><h3>2. Materi apa yang paling mudah kamu pahami?</h3></legend>
+            <div class="ropts" data-group="r2"></div></fieldset>
+          <fieldset class="rq" style="border:0;padding:0;margin:0;min-width:0" data-name="r3"><legend style="padding:0"><h3>3. Materi apa yang masih membuatmu bingung?</h3></legend>
+            <div class="ropts" data-group="r3"></div></fieldset>
+          <div class="rq"><label for="r4"><h3>4. Apa hal baru yang kamu dapatkan setelah mengikuti pembelajaran ini?</h3></label>
+            <textarea id="r4" maxlength="500" placeholder="Tulis jawabanmu di sini…"></textarea>
+            <div class="cnt"><span id="r4n">0</span>/500</div></div>
+          <p class="warn" id="refWarn" role="alert" hidden>Pilih satu jawaban untuk pertanyaan 1, 2, dan 3 dulu, ya.</p>
+          <div><button class="btn pink" type="submit">Simpan Refleksi</button></div>
+        </form>
+        <div class="card yellow summary" id="refSum" hidden aria-live="polite"></div>
+      </section>
+
+      <!-- HALAMAN 7: PENUTUP -->
+      <section class="page end" id="p-penutup" aria-label="Penutup" hidden>
+        <div class="txt">
+          <h2><span>SELAMAT!</span> PETUALANGAN SELESAI!</h2>
+          <p class="lead">Terima kasih sudah belajar bersama di Math Flower Garden. Terus semangat belajar, jangan takut mencoba, dan ingat bahwa matematika bisa dipelajari dengan menyenangkan!</p>
+          <button class="btn big" type="button" data-go="0">Kembali ke Beranda</button>
+        </div>
+        <svg class="scene s2" viewBox="0 0 640 400" role="img" aria-label="Lebah, ulat hijau, kupu-kupu, dan bunga warna-warni merayakan akhir petualangan">
+          <defs><clipPath id="endClip"><rect width="640" height="400" rx="34"/></clipPath></defs>
+          <g clip-path="url(#endClip)">
+            <rect width="640" height="400" fill="url(#skyG)"/>
+            <g class="pulse"><circle cx="110" cy="80" r="56" fill="#FFE98A" opacity=".45"/><circle cx="110" cy="80" r="38" fill="#FFD84D"/></g>
+            <g class="drift" fill="#fff"><ellipse cx="470" cy="76" rx="46" ry="18"/><circle cx="450" cy="64" r="20"/><circle cx="488" cy="60" r="24"/></g>
+            <path d="M0 250 Q160 190 340 244 T640 236 V400 H0Z" fill="#CDF2E0"/>
+            <path d="M0 300 Q200 252 400 296 T640 288 V400 H0Z" fill="#B9EBD1"/>
+            <path d="M0 340 Q200 306 400 338 T640 330 V400 H0Z" fill="#A6E3C2"/>
+            <g class="sway"><use href="#sunflower" x="30" y="236" width="70" height="96"/></g>
+            <g class="sway" style="animation-delay:-1.5s"><use href="#tulip" x="110" y="276" width="52" height="72"/></g>
+            <g class="sway" style="animation-delay:-3s"><use href="#rose" x="470" y="270" width="52" height="72"/></g>
+            <g class="sway" style="animation-delay:-2s;color:#C8B6FF"><use href="#daisy" x="530" y="250" width="58" height="80"/></g>
+            <g class="sway" style="animation-delay:-4s"><use href="#sunflower" x="572" y="286" width="60" height="82"/></g>
+            <g class="sway" style="animation-delay:-1s;color:#FFA8C8"><use href="#daisy" x="190" y="300" width="42" height="58"/></g>
+            <g class="sway" style="animation-delay:-2.5s;color:#FFC3A0"><use href="#daisy" x="420" y="306" width="42" height="58"/></g>
+            <g class="crawl"><use href="#cat" x="240" y="296" width="150" height="90"/></g>
+            <g class="bob"><use href="#bee" x="270" y="120" width="132" height="110"/></g>
+            <g class="flit" style="color:#C8B6FF"><g class="flap"><use href="#butterfly" x="160" y="150" width="46" height="37"/></g></g>
+            <g class="flit" style="color:#FFA8C8;animation-delay:-2.5s"><g class="flap"><use href="#butterfly" x="440" y="150" width="42" height="34"/></g></g>
+            <g class="flit" style="color:#FFD84D;animation-delay:-1.2s"><g class="flap"><use href="#butterfly" x="350" y="70" width="34" height="27"/></g></g>
+          </g>
+        </svg>
+      </section>
+
+    </div>
+  </main>
+
+  <nav class="nav" id="nav" aria-label="Navigasi bawah" hidden>
+    <div class="wrap">
+      <button class="btn ghost" type="button" id="backBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Kembali</button>
+      <span class="where" id="where"></span>
+      <button class="btn" type="button" id="nextBtn">Lanjut <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </nav>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var frac = function(a, b){ return '<span class="frac"><span>' + a + '</span><span>' + b + '</span></span>'; };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= NAVIGASI HALAMAN ================= */
+  var IDS = ['cover','tujuan','materi','contoh','latihan','refleksi','penutup'];
+  var LABELS = ['Pembuka','Tujuan Pembelajaran','Materi','Contoh Soal','Latihan Soal','Refleksi','Penutup'];
+  var pages = IDS.map(function(id){ return document.getElementById('p-' + id); });
+  var cur = 0, visited = {0:true};
+  var dotsBox = $('#dots');
+  var dotEls = LABELS.map(function(l, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'dot';
+    b.setAttribute('aria-label', 'Halaman ' + (i + 1) + ': ' + l);
+    b.innerHTML = '<i></i>';
+    b.addEventListener('click', function(){ go(i); });
+    dotsBox.appendChild(b);
+    return b;
+  });
+
+  function go(i){
+    if (i < 0) i = 0;
+    if (i > IDS.length - 1) i = IDS.length - 1;
+    cur = i; visited[i] = true;
+    pages.forEach(function(p, k){ p.hidden = (k !== i); });
+    dotEls.forEach(function(d, k){
+      if (k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+      d.classList.toggle('done', k < i || (k !== i && !!visited[k]));
+    });
+    $('#plabel').textContent = 'Halaman ' + (i + 1) + ' dari ' + IDS.length + ' · ' + LABELS[i];
+    $('#where').textContent = LABELS[i];
+    $('#pfill').style.width = ((i + 1) / IDS.length * 100) + '%';
+    $('#nav').hidden = (i === 0);
+    $('#backBtn').hidden = (i === 0);
+    $('#nextBtn').hidden = (i === IDS.length - 1);
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  $('#startBtn').addEventListener('click', function(){ go(1); });
+  $('#backBtn').addEventListener('click', function(){ go(cur - 1); });
+  $('#nextBtn').addEventListener('click', function(){ go(cur + 1); });
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-go]');
+    if (!t) return;
+    var v = t.getAttribute('data-go');
+    go(v === 'next' ? cur + 1 : parseInt(v, 10));
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (cur === 0) return;
+    if (e.key === 'ArrowRight' && cur < IDS.length - 1) go(cur + 1);
+    if (e.key === 'ArrowLeft' && cur > 0) go(cur - 1);
+  });
+
+  /* ================= MATERI: TAB ================= */
+  var mats = $$('#p-materi .mat');
+  var chipBox = $('#matChips'), matIdx = 0;
+  var matChips = mats.map(function(m, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = m.getAttribute('data-chip');
+    b.addEventListener('click', function(){ showMat(i, true); });
+    chipBox.appendChild(b); return b;
+  });
+  function showMat(i, scroll){
+    matIdx = i;
+    mats.forEach(function(m, k){ m.hidden = (k !== i); });
+    matChips.forEach(function(c, k){ c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    if (scroll) chipBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  $$('[data-mat="next"]').forEach(function(b){ b.addEventListener('click', function(){ showMat(Math.min(matIdx + 1, mats.length - 1), true); }); });
+  showMat(0, false);
+
+  /* ================= CONTOH SOAL BERTAHAP ================= */
+  var EX = [
+    { name:'Penjumlahan',
+      q:'Kantin sekolah menjual 7 jenis nasi dan 5 jenis mi. Dina hanya akan membeli satu menu, nasi atau mi. Berapa banyak pilihan menu yang dapat dipilih Dina?',
+      known:['Jenis nasi: <span class="mf"><i>n</i>(<i>A</i>) = 7</span>','Jenis mi: <span class="mf"><i>n</i>(<i>B</i>) = 5</span>','Dina memilih satu menu saja: nasi <b>atau</b> mi.'],
+      formula:'<i>n</i>(<i>A</i>) + <i>n</i>(<i>B</i>)',
+      steps:['Pilihan nasi dan pilihan mi saling terpisah dan hanya satu yang diambil, jadi gunakan <b>aturan penjumlahan</b>.',
+             'Substitusikan nilainya: <span class="mf"><i>n</i>(<i>A</i>) + <i>n</i>(<i>B</i>) = 7 + 5</span>.'],
+      ans:'<span class="mf">7 + 5 = 12</span>, jadi ada <span class="ans">12 pilihan menu</span>.' },
+    { name:'Perkalian',
+      q:'Sebuah rumah makan menyusun paket makan siang yang terdiri atas 1 nasi, 1 lauk, dan 1 minuman. Tersedia 4 jenis nasi, 3 jenis lauk, dan 2 jenis minuman. Berapa banyak paket yang dapat disusun?',
+      known:['Nasi: <span class="mf"><i>n</i>(<i>A</i>) = 4</span>','Lauk: <span class="mf"><i>n</i>(<i>B</i>) = 3</span>','Minuman: <span class="mf"><i>n</i>(<i>C</i>) = 2</span>','Satu paket memuat nasi <b>dan</b> lauk <b>dan</b> minuman.'],
+      formula:'<i>n</i>(<i>A</i>) × <i>n</i>(<i>B</i>) × <i>n</i>(<i>C</i>)',
+      steps:['Paket dibuat dalam tiga tahap berurutan (nasi, lauk, minuman), jadi gunakan <b>aturan perkalian</b>.',
+             'Substitusikan nilainya: <span class="mf">4 × 3 × 2</span>.',
+             'Hitung: <span class="mf">4 × 3 = 12</span>, lalu <span class="mf">12 × 2 = 24</span>.'],
+      ans:'Banyak paket yang dapat disusun adalah <span class="ans">24 paket</span>.' },
+    { name:'Faktorial',
+      q:'Hitunglah nilai dari ' + frac('7!', '5!') + '.',
+      known:['<span class="mf">7! = 7 × 6 × 5 × 4 × 3 × 2 × 1</span>','<span class="mf">5! = 5 × 4 × 3 × 2 × 1</span>','Perhatikan bahwa 7! memuat 5! di dalamnya.'],
+      formula:'<i>n</i>! = <i>n</i> × (<i>n</i> − 1) × (<i>n</i> − 2) × … × 1',
+      steps:['Uraikan 7! sampai muncul 5!: <span class="mf">7! = 7 × 6 × 5!</span>.',
+             'Substitusikan: <span class="mf">' + frac('7!', '5!') + ' = ' + frac('7 × 6 × 5!', '5!') + '</span>.',
+             'Coret 5! pada pembilang dan penyebut: <span class="mf">7 × 6 = 42</span>.'],
+      ans:'<span class="mf">' + frac('7!', '5!') + ' = 42</span>, jadi nilainya <span class="ans">42</span>.' },
+    { name:'Permutasi',
+      q:'Dalam lomba lari yang diikuti 6 pelari, akan ditentukan juara 1, juara 2, dan juara 3. Berapa banyak susunan juara yang mungkin?',
+      known:['Jumlah seluruh objek: <span class="mf"><i>n</i> = 6</span>','Objek yang dipilih: <span class="mf"><i>r</i> = 3</span>','Urutan diperhatikan: juara 1 berbeda dengan juara 2.'],
+      formula:'<i>P</i>(<i>n</i>,<i>r</i>) = ' + frac('<i>n</i>!', '(<i>n</i> − <i>r</i>)!'),
+      steps:['Urutan diperhatikan, jadi gunakan <b>permutasi</b>.',
+             'Substitusikan: <span class="mf"><i>P</i>(6,3) = ' + frac('6!', '(6 − 3)!') + ' = ' + frac('6!', '3!') + '</span>.',
+             'Uraikan: <span class="mf">' + frac('6 × 5 × 4 × 3!', '3!') + ' = 6 × 5 × 4 = 120</span>.'],
+      ans:'Banyak susunan juara yang mungkin adalah <span class="ans">120 susunan</span>.' },
+    { name:'Kombinasi',
+      q:'Dari 8 siswa akan dipilih 3 siswa untuk mewakili sekolah dalam lomba cerdas cermat, tanpa membedakan tugas masing-masing. Berapa banyak cara memilih ketiga siswa tersebut?',
+      known:['Jumlah seluruh objek: <span class="mf"><i>n</i> = 8</span>','Objek yang dipilih: <span class="mf"><i>r</i> = 3</span>','Urutan tidak diperhatikan: tim yang sama, siapa pun yang dipilih lebih dulu.'],
+      formula:'<i>C</i>(<i>n</i>,<i>r</i>) = ' + frac('<i>n</i>!', '<i>r</i>! × (<i>n</i> − <i>r</i>)!'),
+      steps:['Urutan tidak diperhatikan, jadi gunakan <b>kombinasi</b>.',
+             'Substitusikan: <span class="mf"><i>C</i>(8,3) = ' + frac('8!', '3! × 5!') + '</span>.',
+             'Uraikan: <span class="mf">' + frac('8 × 7 × 6 × 5!', '3 × 2 × 1 × 5!') + ' = ' + frac('336', '6') + ' = 56</span>.'],
+      ans:'Banyak cara memilih tim adalah <span class="ans">56 cara</span>.' }
+  ];
+  var exIdx = 0, exShown = 0;
+  var exChipBox = $('#exChips'), exCard = $('#exCard');
+  var exChips = EX.map(function(e, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = (i + 1) + ' · ' + e.name;
+    b.addEventListener('click', function(){ exIdx = i; exShown = 0; renderEx(); });
+    exChipBox.appendChild(b); return b;
+  });
+  function stagesOf(e){
+    var s = [
+      { t:'Diketahui', h:'<ul>' + e.known.map(function(k){ return '<li>' + k + '</li>'; }).join('') + '</ul>', c:'var(--blue)', s:'var(--blue-soft)' },
+      { t:'Rumus yang digunakan', h:'<div class="formula" style="margin-top:4px">' + e.formula + '</div>', c:'#E8BE12', s:'var(--yellow-soft)' }
+    ];
+    e.steps.forEach(function(h, k){ s.push({ t:'Langkah ' + (k + 1), h:'<p>' + h + '</p>', c:'var(--lav)', s:'var(--lav-soft)' }); });
+    s.push({ t:'Jawaban akhir', h:'<p>' + e.ans + '</p>', final:true });
+    return s;
+  }
+  function renderEx(){
+    var e = EX[exIdx], st = stagesOf(e);
+    exChips.forEach(function(c, k){ c.setAttribute('aria-pressed', k === exIdx ? 'true' : 'false'); });
+    var html = '<div style="display:flex;flex-direction:column;gap:14px">' +
+      '<div><span class="pill m">Pertanyaan</span><p class="qtext" style="margin-block:8px 0">' + e.q + '</p></div>' +
+      '<div class="stagelist">';
+    for (var i = 0; i < exShown; i++){
+      var x = st[i];
+      html += '<div class="st' + (x.final ? ' final' : '') + '"' + (x.final ? '' : ' style="--c:' + x.c + ';--s:' + x.s + '"') + '><h4>' + x.t + '</h4>' + x.h + '</div>';
+    }
+    html += '</div><div class="exctl">';
+    if (exShown < st.length){
+      html += '<button class="btn mint" type="button" id="exNext">' + (exShown === 0 ? 'Mulai: tampilkan yang diketahui' : 'Langkah berikutnya') + '</button>';
+    } else {
+      html += '<button class="btn lav" type="button" id="exRestart">Ulangi dari awal</button>';
+      if (exIdx < EX.length - 1) html += '<button class="btn" type="button" id="exNextEx">Contoh berikutnya</button>';
+      else html += '<button class="btn" type="button" data-go="next">Lanjut ke latihan</button>';
+    }
+    html += '<span class="progtxt">' + exShown + ' dari ' + st.length + ' tahap</span></div></div>';
+    exCard.innerHTML = html;
+    var n = $('#exNext'), r = $('#exRestart'), ne = $('#exNextEx');
+    if (n) n.addEventListener('click', function(){ exShown++; renderEx(); var last = exCard.querySelector('.st:last-child'); if (last) last.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); });
+    if (r) r.addEventListener('click', function(){ exShown = 0; renderEx(); });
+    if (ne) ne.addEventListener('click', function(){ exIdx++; exShown = 0; renderEx(); exChipBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+  }
+  renderEx();
+
+  /* ================= LATIHAN: TEPAT 5 SOAL ================= */
+  var Q = [
+    { q:'Sebuah toko roti menyediakan <b>8 jenis roti manis</b> dan <b>6 jenis roti tawar</b>. Rani hanya akan membeli <b>satu jenis roti</b>, manis atau tawar. Banyak pilihan jenis roti yang dapat dipilih Rani adalah …',
+      o:['2','14','28','48','56'], a:1,
+      e:'Rani memilih satu jenis roti dari dua kelompok yang saling terpisah (manis <b>atau</b> tawar), jadi gunakan aturan penjumlahan.<br><span class="mf">8 + 6 = 14</span>' },
+    { q:'Rani memiliki <b>5 kaos</b>, <b>4 celana</b>, dan <b>3 topi</b> yang berbeda. Jika ia memakai satu kaos, satu celana, dan satu topi, banyak cara berpakaian yang berbeda adalah …',
+      o:['12','20','35','60','120'], a:3,
+      e:'Berpakaian terdiri atas tiga tahap berurutan (kaos, celana, topi), jadi gunakan aturan perkalian.<br><span class="mf">5 × 4 × 3 = 60</span>' },
+    { q:'Nilai dari ' + frac('8!', '6!') + ' adalah …',
+      o:['56','336','2','14','40.320'], a:0,
+      e:'Uraikan 8! sampai muncul 6!, lalu coret.<br><span class="mf">' + frac('8!', '6!') + ' = ' + frac('8 × 7 × 6!', '6!') + ' = 8 × 7 = 56</span>' },
+    { q:'Dari <b>7 calon pengurus</b> akan dipilih ketua, sekretaris, dan bendahara. Setiap calon hanya boleh menjabat satu posisi. Banyak susunan pengurus yang mungkin adalah …',
+      o:['35','42','210','343','5.040'], a:2,
+      e:'Jabatan berbeda berarti urutan diperhatikan, jadi gunakan permutasi dengan <span class="mf"><i>n</i> = 7</span> dan <span class="mf"><i>r</i> = 3</span>.<br><span class="mf"><i>P</i>(7,3) = ' + frac('7!', '4!') + ' = 7 × 6 × 5 = 210</span>' },
+    { q:'Dari <b>9 siswa</b> akan dipilih <b>3 siswa</b> untuk membentuk sebuah tim lomba, tanpa membedakan tugas masing-masing. Banyak cara membentuk tim adalah …',
+      o:['27','168','504','729','84'], a:4,
+      e:'Tim tanpa pembagian tugas berarti urutan tidak diperhatikan, jadi gunakan kombinasi dengan <span class="mf"><i>n</i> = 9</span> dan <span class="mf"><i>r</i> = 3</span>.<br><span class="mf"><i>C</i>(9,3) = ' + frac('9!', '3! × 6!') + ' = ' + frac('9 × 8 × 7', '3 × 2 × 1') + ' = ' + frac('504', '6') + ' = 84</span>' }
+  ];
+  var TOTAL = Q.length;  // tepat 5 soal
+  var LET = ['A','B','C','D','E'];
+  var qi = 0, picked = -1, answered = false, res = [];
+  var optsBox = $('#opts'), fb = $('#fb'), answerBtn = $('#answerBtn'), nextQBtn = $('#nextQBtn');
+  var ICON_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var ICON_NO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  function renderDots(){
+    var h = '';
+    for (var i = 0; i < TOTAL; i++){
+      var c = i === qi && !answered ? 'cur' : (res[i] ? (res[i].ok ? 'ok' : 'no') : '');
+      h += '<i class="' + c + '"></i>';
+    }
+    $('#qdots').innerHTML = h;
+  }
+  function renderQ(){
+    var q = Q[qi];
+    picked = -1; answered = false;
+    $('#qind').textContent = 'Soal ' + (qi + 1) + ' dari ' + TOTAL;
+    $('#qtext').innerHTML = q.q;
+    optsBox.innerHTML = q.o.map(function(t, i){
+      return '<label class="opt" data-i="' + i + '"><input type="radio" name="qopt" value="' + i + '"><span class="l">' + LET[i] + '</span><span class="t">' + t + '</span></label>';
+    }).join('');
+    $$('.opt', optsBox).forEach(function(l){
+      l.querySelector('input').addEventListener('change', function(){
+        if (answered) return;
+        picked = parseInt(l.getAttribute('data-i'), 10);
+        $$('.opt', optsBox).forEach(function(x){ x.classList.toggle('sel', x === l); });
+        answerBtn.disabled = false;
+      });
+    });
+    fb.innerHTML = '';
+    answerBtn.hidden = false; answerBtn.disabled = true;
+    nextQBtn.hidden = true;
+    nextQBtn.firstChild.nodeValue = (qi === TOTAL - 1) ? 'Lihat Hasil ' : 'Soal Berikutnya ';
+    renderDots();
+  }
+  answerBtn.addEventListener('click', function(){
+    if (answered || picked < 0) return;
+    var q = Q[qi], ok = (picked === q.a);
+    answered = true; res[qi] = { chosen: picked, ok: ok };
+    $$('.opt', optsBox).forEach(function(l, i){
+      l.classList.add('locked'); l.classList.remove('sel');
+      l.querySelector('input').disabled = true;
+      if (i === q.a) l.classList.add('ok');
+      else if (i === picked) l.classList.add('no');
+    });
+    fb.innerHTML = '<div class="fb ' + (ok ? 'ok' : 'no') + '"><span class="mark">' + (ok ? ICON_OK : ICON_NO) + '</span>' +
+      '<div class="body"><h4>' + (ok ? 'BENAR!' : 'BELUM TEPAT') + '</h4>' +
+      '<p>' + (ok ? '' : 'Jawaban yang benar adalah <b>' + LET[q.a] + '. ' + q.o[q.a] + '</b>. ') + '</p>' +
+      '<p><b>Pembahasan:</b><br>' + q.e + '</p></div></div>';
+    answerBtn.hidden = true; nextQBtn.hidden = false;
+    renderDots();
+    fb.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  });
+  nextQBtn.addEventListener('click', function(){
+    if (qi < TOTAL - 1){ qi++; renderQ(); $('#p-latihan').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+    else showResult();
+  });
+  function showResult(){
+    var correct = res.filter(function(r){ return r && r.ok; }).length, wrong = TOTAL - correct, score = correct * 20;
+    var msg = score === 100 ? 'Luar biasa! Kamu menguasai kaidah pencacahan dengan sangat baik. Taman bunga ini mekar berkat kerja kerasmu!'
+            : score >= 80 ? 'Hebat! Hampir sempurna. Baca lagi pembahasan soal yang belum tepat agar semakin mantap.'
+            : score >= 60 ? 'Bagus! Kamu sudah memahami sebagian besar materi. Baca ulang materi yang masih membingungkan, lalu ulangi latihan.'
+            : 'Tetap semangat! Setiap kesalahan adalah kesempatan belajar. Yuk, baca ulang materi dan contoh soal, lalu coba lagi.';
+    var flowers = ['sunflower','tulip','rose','daisy','sunflower'];
+    var fl = '', rv = '';
+    for (var i = 0; i < TOTAL; i++){
+      var ok = res[i] && res[i].ok;
+      fl += '<svg viewBox="0 0 80 110" class="' + (ok ? '' : 'off') + '" style="color:#C8B6FF" aria-hidden="true"><use href="#' + flowers[i] + '"/></svg>';
+      rv += '<span class="' + (ok ? 'ok' : 'no') + '">Soal ' + (i + 1) + ': ' + (ok ? 'benar' : 'salah') + '</span>';
+    }
+    var rb = $('#resultBox');
+    rb.innerHTML = '<span class="pill l">Hasil latihanmu</span>' +
+      '<div class="flrow" aria-hidden="true">' + fl + '</div>' +
+      '<div class="score">' + score + '<small> / 100</small></div>' +
+      '<div class="stats"><div class="g"><b>' + correct + '</b>Jawaban benar</div><div class="r"><b>' + wrong + '</b>Jawaban salah</div></div>' +
+      '<div class="review">' + rv + '</div>' +
+      '<p class="lead" style="font-weight:700">' + msg + '</p>' +
+      '<div class="qact" style="justify-content:center"><button class="btn lav" type="button" id="retryBtn">Ulangi Latihan</button>' +
+      '<button class="btn" type="button" data-go="next">Lanjut ke refleksi</button></div>';
+    $('#quizBox').hidden = true; rb.hidden = false;
+    $('#retryBtn').addEventListener('click', function(){
+      qi = 0; res = []; rb.hidden = true; $('#quizBox').hidden = false; renderQ();
+      $('#p-latihan').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+    rb.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  renderQ();
+
+  /* ================= REFLEKSI ================= */
+  var R1 = ['Sangat paham','Cukup paham','Masih perlu belajar lagi'];
+  var RM = ['Aturan penjumlahan','Aturan perkalian','Faktorial','Permutasi','Kombinasi'];
+  var groups = { r1: R1, r2: RM, r3: RM };
+  Object.keys(groups).forEach(function(g){
+    var box = $('[data-group="' + g + '"]');
+    box.innerHTML = groups[g].map(function(t, i){
+      return '<label class="opt"><input type="radio" name="' + g + '" value="' + i + '"><span class="l"></span><span class="t">' + t + '</span></label>';
+    }).join('');
+    $$('.opt', box).forEach(function(l){
+      l.querySelector('input').addEventListener('change', function(){
+        $$('.opt', box).forEach(function(x){ x.classList.toggle('sel', x === l); });
+        $('#refWarn').hidden = true;
+      });
+    });
+  });
+  var r4 = $('#r4');
+  r4.addEventListener('input', function(){ $('#r4n').textContent = r4.value.length; });
+  var esc = function(s){ return s.replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  $('#refForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = {};
+    ['r1','r2','r3'].forEach(function(g){
+      var c = $('input[name="' + g + '"]:checked');
+      v[g] = c ? groups[g][parseInt(c.value, 10)] : null;
+    });
+    if (!v.r1 || !v.r2 || !v.r3){ $('#refWarn').hidden = false; $('#refWarn').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); return; }
+    var t = r4.value.trim();
+    var sum = $('#refSum');
+    sum.innerHTML = '<span class="pill y">Ringkasan refleksimu</span><dl>' +
+      '<dt>Pemahaman konsep dasar</dt><dd>' + esc(v.r1) + '</dd>' +
+      '<dt>Paling mudah dipahami</dt><dd>' + esc(v.r2) + '</dd>' +
+      '<dt>Masih membingungkan</dt><dd>' + esc(v.r3) + '</dd>' +
+      '<dt>Hal baru yang kamu dapatkan</dt><dd>' + (t ? esc(t) : 'Belum diisi') + '</dd></dl>' +
+      '<p>' + (v.r3 ? 'Kamu bisa membuka lagi materi <b>' + esc(v.r3) + '</b> dan contoh soalnya kapan saja lewat navigasi di atas.' : '') + '</p>' +
+      '<div><button class="btn" type="button" data-go="next">Lanjut ke penutup</button></div>';
+    sum.hidden = false;
+    sum.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  });
+
+  go(0);
+})();
+</script>
+
+</body></html>
